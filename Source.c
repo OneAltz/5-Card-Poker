@@ -17,7 +17,7 @@ void shuffle(int wDeck[][13])
     }
 }
 
-void draw_card(const int wDeck[][13], int *next_card, player_cards *card)
+void draw_card(const int wDeck[][13], int *next_card, card *card)
 {
     for(int row = 0; row < 4; row++)
     {
@@ -34,7 +34,7 @@ void draw_card(const int wDeck[][13], int *next_card, player_cards *card)
     }
 }
 
-void deal(const int wDeck[][13], player_cards player[5], dealer_cards dealer[5])
+void deal(const int wDeck[][13], card player[5], hand dealer[5])
 {
     int next_card = 1;
     for(int i = 0; i < 5; i++)
@@ -52,7 +52,7 @@ static int value(int card)
 }
 
 /* Return a score that includes the hand rank and tie-breaking cards. */
-int are_pair(const player_cards player[5])
+int are_pair(const card player[5])
 {
     int count[15] = {0};
     int sweet_count[5] = {0};
@@ -131,7 +131,7 @@ int read_number(const char *prompt, int min, int max)
     }
 }
 
-void replace_cards(const int wDeck[][13], player_cards player[5], int *next_card)
+void replace_cards(const int wDeck[][13], card player[5], int *next_card)
 {
     int selected[5] = {0};
     int replaced = 0;
@@ -147,7 +147,7 @@ void replace_cards(const int wDeck[][13], player_cards player[5], int *next_card
     printf("You replaced %d card(s).\n", replaced);
 }
 
-void dealer_draw(const int wDeck[][13], dealer_cards dealer[5], int *next_card)
+void dealer_draw(const int wDeck[][13], hand dealer[5], int *next_card)
 {
     int rank = are_pair(dealer) / HAND_BASE;
     int count[15] = {0};

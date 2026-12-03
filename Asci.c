@@ -1,7 +1,7 @@
 #include "Asci.h"
 
 /* Print each row across all five cards before starting a new row. */
-static void print_hand(const player_cards hand[5], int reveal)
+static void print_hand(const card hand[5], int reveal)
 {
     const char *rank[] = {"", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
     const char *sweet[] = {"", "♥", "♦", "♣", "♠"};
@@ -18,7 +18,7 @@ static void print_hand(const player_cards hand[5], int reveal)
     printf("\n");
 }
 
-void print_card(const player_cards player[5])
+void print_card(const card player[5])
 {
     printf("\nPlayer Cards:\n");
     print_hand(player, 1);
@@ -26,7 +26,7 @@ void print_card(const player_cards player[5])
     printf("\n");
 }
 
-void print_dealer(const dealer_cards dealer[5], int reveal)
+void print_dealer(const hand dealer[5], int reveal)
 {
     printf("\nDealer Cards:\n");
     print_hand(dealer, reveal);

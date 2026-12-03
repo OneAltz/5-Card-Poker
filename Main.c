@@ -12,8 +12,8 @@ int main(void)
     do
     {
         int deck[4][13] = {0};
-        player_cards player[5] = {0};
-        dealer_cards dealer[5] = {0};
+        card player[5] = {0};
+        hand dealer[5] = {0};
         int next_card = 11;
         int pot = 0;
 
