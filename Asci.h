@@ -2,6 +2,6 @@
 #define ASCI_H
 #include "Source.h"
 
-// Finds an untried shot using known hits, misses, and remaining ship sizes.
-void print_card(int player_cards[5], int face_down_cards[5], int sweet_player_cards[5], int sweet_face_down_cards[5]);
+void print_card(const player_cards player[5]);
+void print_dealer(const dealer_cards dealer[5], int reveal);
 #endif

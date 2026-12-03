@@ -1,29 +1,61 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 #include "Source.h"
 #include "Asci.h"
-int main (void)
+
+int main(void)
 {
-	const char *suit[4] = {"Hearts", "Diamonds", "Clubs", "Spades"};
-	const char *face[13] = {"Ace", "Deuce", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Jack", "Queen", "King"};
+    int player_money = 1000;
+    int dealer_money = 1000;
+    int round = 1;
 
-	/* initialize deck array */
-	int deck[4][13] = {0};
+    srand((unsigned)time(NULL));
 
-	int player_cards[5] = {0};
-	int face_down_cards[5] = {0};
-	int sweet_player_cards[5] = {0};
-	int sweet_face_down_cards[5] = {0};
+    do
+    {
+        int deck[4][13] = {0};
+        player_cards player[5] = {0};
+        dealer_cards dealer[5] = {0};
+        int next_card = 11;
+        int pot = 0;
 
-	srand ((unsigned) time (NULL)); /* seed random-number generator */
+        printf("\n=======================================\n");
+        printf("         FIVE CARD DRAW - HAND %d\n", round);
+        printf("=======================================\n");
+        shuffle(deck);
+        deal(deck, player, dealer);
+        print_dealer(dealer, 0);
+        print_card(player);
+        print_hand_rank(are_pair(player));
 
-	shuffle (deck);
-	deal (deck, player_cards, face_down_cards, sweet_player_cards, sweet_face_down_cards);
+        if(betting(&player_money, &dealer_money, &pot))
+        {
+            replace_cards(deck, player, &next_card);
+            dealer_draw(deck, dealer, &next_card);
+            print_card(player);
+            print_hand_rank(are_pair(player));
 
-	print_card(player_cards, face_down_cards, sweet_player_cards, sweet_face_down_cards);
+            /* One more betting opportunity after drawing. */
+            if(betting(&player_money, &dealer_money, &pot))
+            {
+                int player_rank = are_pair(player);
+                int dealer_rank = are_pair(dealer);
+                print_dealer(dealer, 1);
+                print_hand_rank(dealer_rank);
+                determine_winner(player_rank, dealer_rank, &player_money, &dealer_money, &pot);
+            }
+            else{printf("You folded.\n");dealer_money += pot;}
+        }
+        else{printf("You folded.\n");dealer_money += pot;}
 
-	are_pair(player_cards, face_down_cards, sweet_player_cards, sweet_face_down_cards);
+        printf("\nPlayer: $%d | Dealer: $%d\n", player_money, dealer_money);
+        if(player_money == 0 || dealer_money == 0)
+        {
+            if(read_number("Reset both balances? (1 = yes, 0 = no): ", 0, 1) != 1){break;}
+            player_money = 1000;
+            dealer_money = 1000;
+        }
+        round++;
+    } while(read_number("Play again? (1 = yes, 0 = no): ", 0, 1) == 1);
 
-	return 0;
+    printf("\nGAME OVER\n");
+    return 0;
 }
