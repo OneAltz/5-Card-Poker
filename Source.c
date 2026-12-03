@@ -204,3 +204,44 @@ void determine_winner(int player_rank, int dealer_rank, int *player_money, int *
     else{printf("Tie! Pot split.\n");*player_money += *pot / 2;*dealer_money += *pot - *pot / 2;}
     *pot = 0;
 }
+void print_game_rules()
+{
+printf("\n========== 5-CARD DRAW POKER RULES ==========\n\n");
+
+printf("OBJECTIVE:\n");
+printf("Create the strongest possible five-card poker hand.\n\n");
+
+printf("HOW TO PLAY:\n");
+printf("1. The game uses a standard deck of 52 cards.\n");
+printf("2. Each player is dealt five cards.\n");
+printf("3. Players examine their own cards.\n");
+printf("4. Each player may discard and replace unwanted cards.\n");
+printf("5. Players may keep all five cards if they wish.\n");
+printf("6. Each player receives one opportunity to draw new cards.\n");
+printf("7. After drawing, all players reveal their hands.\n");
+printf("8. The player with the highest-ranking hand wins.\n");
+printf("9. If both hands have equal rankings, card values determine the winner.\n");
+printf("10. If both hands are identical in value, the game is a tie.\n\n");
+
+printf("HAND RANKINGS (Highest to Lowest):\n");
+printf("1. Royal Flush     - Ace, King, Queen, Jack, Ten of the same suit.\n");
+printf("2. Straight Flush  - Five consecutive cards of the same suit.\n");
+printf("3. Four of a Kind  - Four cards of the same rank.\n");
+printf("4. Full House      - Three of a kind and one pair.\n");
+printf("5. Flush           - Five cards of the same suit.\n");
+printf("6. Straight        - Five consecutive cards of any suit.\n");
+printf("7. Three of a Kind - Three cards of the same rank.\n");
+printf("8. Two Pair        - Two separate pairs of matching cards.\n");
+printf("9. One Pair        - Two cards of the same rank.\n");
+printf("10. High Card      - The highest card when no other hand qualifies.\n\n");
+
+printf("ADDITIONAL RULES:\n");
+printf("- Aces can be high or low when forming a straight.\n");
+printf("- All four suits have equal value.\n");
+printf("- No duplicate cards are allowed.\n");
+printf("- Discarded cards cannot be drawn again during the same hand.\n");
+printf("- Remaining unmatched cards may be used to break ties.\n");
+printf("- This version does not include betting.\n\n");
+
+printf("=============================================\n");
+}

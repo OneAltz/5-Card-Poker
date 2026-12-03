@@ -22,5 +22,6 @@ void dealer_draw(const int wDeck[][13], Card dealer[5], int *next_card);
 int betting(int *player_money, int *dealer_money, int *pot);
 void determine_winner(int player_rank, int dealer_rank, int *player_money, int *dealer_money, int *pot);
 int read_number(const char *prompt, int min, int max);
+void print_game_rules();
 
 #endif

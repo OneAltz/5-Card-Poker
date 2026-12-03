@@ -6,11 +6,21 @@ int main(void)
     int player_money = 1000;
     int dealer_money = 1000;
     int round = 1;
-
+    int choice = 0;
     srand((unsigned)time(NULL));
-
     do
     {
+        printf("\nDo you want to:\n");
+        printf("1. Print The Rules For The Game\n");
+        printf("2. Play The Game\n");
+        printf("3. Exit The Game\n");
+        printf("4. See Ryuko Matoi\n\n");
+        printf("Enter Your Choice: ");
+        scanf("%d", &choice);
+        if(choice == 1){print_game_rules();}
+        else if(choice == 2){
+        do
+        {
         int deck[4][13] = {0};
         Hand player = {0};
         Hand dealer = {0};
@@ -60,9 +70,9 @@ int main(void)
         }
 
         round++;
-    } while(read_number("Play again? (1 = yes, 0 = no): ", 0, 1) == 1);
-
-    printf("\nGAME OVER\n");
-
-    return 0;
+        } while(read_number("Play again? (1 = yes, 0 = no): ", 0, 1) == 1);}
+        if(choice == 4){print_ryuko();}
+    }while (choice != 3);
+printf("\nGAME OVER\n");
+return 0;
 }

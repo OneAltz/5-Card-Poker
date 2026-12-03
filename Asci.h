@@ -4,5 +4,5 @@
 
 void print_card(const Card player[5]);
 void print_dealer(const Card dealer[5], int reveal);
-
+void print_ryuko();
 #endif
