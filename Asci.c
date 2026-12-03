@@ -26,7 +26,7 @@ void print_card(const Card player[5])
     printf("\n");
 }
 
-void print_dealer(const Hand dealer[5], int reveal)
+void print_dealer(const Card dealer[5], int reveal)
 {
     printf("\nDealer Cards:\n");
     print_hand(dealer, reveal);
